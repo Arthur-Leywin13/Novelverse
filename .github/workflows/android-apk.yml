@@ -28,6 +28,8 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build web application
+        env:
+          VITE_API_BASE_URL: https://novelverse-api-production.up.railway.app
         run: npm run build
       - name: Generate Android project
         run: npx cap add android
