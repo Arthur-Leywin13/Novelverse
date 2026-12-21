@@ -9,6 +9,7 @@ import {
   updateProfile
 } from "firebase/auth";
 import { auth, googleProvider } from "./firebase";
+import Webtoons from "./Webtoons.jsx";
 
 import {
   Search, BookOpen, Heart, Star, User, ChevronLeft, ChevronRight, Plus,
@@ -355,8 +356,11 @@ useEffect(() => {
         setSearch={setSearch}
         setView={setView}
         setAuthOpen={setAuthOpen}
+        setView={setView}
       />
       {toast && <Toast msg={toast} />}
+
+      {view === "webtoons" && <Webtoons />}
 
       {view === "home" && (
         <Home
@@ -525,6 +529,9 @@ function Header({ search, setSearch, setView, setAuthOpen }) {
           </button>
           <button style={styles.ghostBtn} onClick={() => setAuthOpen("signup")}>
             <UserPlus size={15} /> Inscription
+          </button>
+          <button style={styles.ghostBtn} onClick={() => setView("webtoons")}>
+            <BookOpen size={15} /> Webtoons
           </button>
           <button style={styles.primaryBtnSm} onClick={() => setView("profil")}>
             <Library size={15} /> Bibliothèque
