@@ -579,6 +579,9 @@ function Home({ library, loading, onOpenDetail, onRead, favorites, searchActive 
       {!searchActive && <Hero onOpenDetail={onOpenDetail} library={library} />}
 
       <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 24px 80px" }}>
+        {!searchActive && (
+          <h2 style={{ ...styles.sectionTitle, marginTop: 38 }}>Romans</h2>
+        )}
         {searchActive && (
           <>
             <h2 style={styles.sectionTitle}>Résultats de recherche</h2>
