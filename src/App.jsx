@@ -556,6 +556,9 @@ function Header({ search, setSearch, setView, setAuthOpen }) {
           <button style={styles.ghostBtn} onClick={() => setAuthOpen("signup")}>
             <UserPlus size={15} /> Inscription
           </button>
+          <button style={styles.ghostBtn} onClick={() => { setView("webtoons"); setMobileOpen(false); }}>
+            <BookOpen size={15} /> Webtoons
+          </button>
           <button style={styles.primaryBtnSm} onClick={() => setView("profil")}>
             <Library size={15} /> Bibliothèque
           </button>
