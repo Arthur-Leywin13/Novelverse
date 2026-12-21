@@ -356,21 +356,23 @@ useEffect(() => {
         setSearch={setSearch}
         setView={setView}
         setAuthOpen={setAuthOpen}
-        setView={setView}
       />
       {toast && <Toast msg={toast} />}
 
       {view === "webtoons" && <Webtoons />}
 
       {view === "home" && (
-        <Home
-          library={filtered}
-          loading={loadingLib}
-          onOpenDetail={goDetail}
-          onRead={goRead}
-          favorites={favorites}
-          searchActive={!!search.trim()}
-        />
+        <>
+          <Home
+            library={filtered}
+            loading={loadingLib}
+            onOpenDetail={goDetail}
+            onRead={goRead}
+            favorites={favorites}
+            searchActive={!!search.trim()}
+          />
+          <Webtoons embedded />
+        </>
       )}
 
       {view === "detail" && activeBook && (
