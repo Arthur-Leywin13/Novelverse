@@ -1,16 +1,49 @@
-# React + Vite
+# Novelverse
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Novelverse is a free entertainment platform, starting with webtoons and novels and designed to expand to films and series later.
 
-Currently, two official plugins are available:
+The product will ship on **Web and Android**, sharing one backend, identity system, catalog model, and reading progress.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Product principles
 
-## React Compiler
+- Free to use: no paid subscription tier and no paywalled features.
+- Legal content only: each provider or creator must explicitly permit the way Novelverse displays and delivers their content.
+- Provider-independent: content sources are adapters, not hard-coded into the interface.
+- One account across Web and Android.
+- Mobile-first reading experience, accessible and low-bandwidth aware.
+- Do not promise streaming or a title until its source and usage rights are confirmed.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Initial scope
 
-## Expanding the ESLint configuration
+1. Webtoon discovery, metadata, covers, chapters, and a vertical reader from permitted sources.
+2. Preserve and improve the existing novel catalog and reader.
+3. Accounts, favorites, reading history, and progress synchronized across devices.
+4. A responsive website and an Android application built from the shared frontend where practical.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Films and series are a later phase. Their catalog and playback providers will be selected only after checking licensing, territorial availability, technical terms, and operating costs.
+
+## Current repository
+
+This repository currently contains the original React + Vite Novelverse prototype. Authentication uses Firebase, but Firestore persistence, real authorization roles, and durable favorites/history/comments are not yet implemented. The current admin screen is a local demonstration.
+
+## Development
+
+```bash
+npm install
+npm run dev
+npm run build
+```
+
+## Architecture and planning
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Content and provider policy](docs/CONTENT-POLICY.md)
+
+## Important content-source note
+
+A free API does not automatically grant redistribution rights. MangaDex, for example, requires attribution to MangaDex and scanlation groups, honoring removal requests, and prohibits ads or paid services on apps that use its API. Novelverse will keep provider-specific restrictions isolated and will not monetize or republish content contrary to a provider's terms.
+
+## Status
+
+Early rebuild planning and foundation work. This is not yet a production-ready application.
